@@ -1,0 +1,15 @@
+name = "dayup"
+main = "worker/src/index.ts"
+compatibility_date = "2026-12-16"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dayup-db"
+database_id = "replace-after-wrangler-d1-create"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "dayup-photos"
+
+[vars]
+APP_URL = "http://localhost:5173"
