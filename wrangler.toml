@@ -11,5 +11,7 @@ database_id = "replace-after-wrangler-d1-create"
 binding = "PHOTOS"
 bucket_name = "dayup-photos"
 
-[vars]
-APP_URL = "http://localhost:5173"
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"

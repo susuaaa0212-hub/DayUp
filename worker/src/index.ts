@@ -4,6 +4,7 @@ import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 type Bindings = {
   DB: D1Database
   PHOTOS: R2Bucket
+  ASSETS: Fetcher
   APP_URL: string
 }
 
@@ -325,6 +326,13 @@ app.get('/api/me/reports/:cycle', async (c) => {
     'SELECT * FROM reports WHERE user_id=? AND cycle=? ORDER BY period_start DESC',
   ).bind(c.get('userId'),cycle).all()
   return c.json(rows.results)
+})
+
+app.notFound((c) => {
+  if (c.req.path === '/api' || c.req.path.startsWith('/api/')) {
+    return c.text('404 Not Found', 404)
+  }
+  return c.env.ASSETS.fetch(c.req.raw)
 })
 
 export default app
